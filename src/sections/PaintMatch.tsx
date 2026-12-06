@@ -12,8 +12,8 @@ export function PaintMatch({ onRequest }: PaintMatchProps) {
         <SectionTitle
           number="01 /"
           eyebrow="Подбор краски"
-          title="Подберём оттенок по коду или образцу"
-          description="Работаем с автоэмалями разных систем, готовим небольшие объёмы и заправляем краску в аэрозольные баллоны."
+          title="Подбор без лишних догадок"
+          description="Привезите лючок, деталь или назовите код цвета. Колорист проверит оттенок и рассчитает нужный объём."
         />
 
         <div className="paint-match-grid">
@@ -27,15 +27,15 @@ export function PaintMatch({ onRequest }: PaintMatchProps) {
           />
           <div className="paint-match-content">
             <p>
-              Специалист сверит оттенок, подскажет подходящую систему материалов и поможет избежать несовместимых составов.
+              Сначала уточним, что и как вы планируете красить. Затем подберём эмаль и совместимые материалы для всей работы.
             </p>
             <ul className="check-list">
-              <li><CheckCircle size={21} weight="fill" /> Подбор по лючку, детали или коду цвета</li>
-              <li><CheckCircle size={21} weight="fill" /> Краска от 10 мл под конкретную задачу</li>
-              <li><CheckCircle size={21} weight="fill" /> Консультация по грунту, лаку и расходникам</li>
+              <li><CheckCircle size={21} weight="fill" /> По лючку, детали или заводскому коду</li>
+              <li><CheckCircle size={21} weight="fill" /> От 10 мл; при необходимости — в аэрозольный баллон</li>
+              <li><CheckCircle size={21} weight="fill" /> Лак, грунт и растворитель из совместимой системы</li>
             </ul>
             <button className="button button-outline" type="button" onClick={onRequest}>
-              Подготовить заявку
+              Отправить данные
               <ArrowRight size={19} />
             </button>
           </div>

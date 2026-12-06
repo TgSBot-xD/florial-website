@@ -11,12 +11,12 @@ export function SiteFooter({ onRequest }: SiteFooterProps) {
       <div className="container footer-cta">
         <div>
           <p className="section-kicker"><span>06 /</span> Связаться</p>
-          <h2>Расскажите, что нужно подобрать</h2>
+          <h2>Нужно подобрать цвет или материалы?</h2>
         </div>
         <div className="footer-actions">
           <a className="button button-primary" href={contact.primaryPhoneHref}><Phone size={20} weight="fill" /> Позвонить</a>
           <a className="button button-outline" href={contact.whatsappUrl} target="_blank" rel="noreferrer"><WhatsappLogo size={21} /> WhatsApp</a>
-          <button className="request-link" type="button" onClick={onRequest}>Подготовить заявку</button>
+          <button className="request-link" type="button" onClick={onRequest}>Отправить заявку</button>
         </div>
       </div>
 

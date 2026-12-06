@@ -15,7 +15,7 @@ export function App() {
     <>
       <a className="skip-link" href="#main-content">Перейти к содержанию</a>
       <SiteHeader />
-      <main id="main-content">
+      <main id="main-content" className="site-main">
         <Hero onRequest={() => setRequestOpen(true)} />
         <PaintMatch onRequest={() => setRequestOpen(true)} />
         <Assortment />

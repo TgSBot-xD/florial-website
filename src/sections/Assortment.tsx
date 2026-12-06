@@ -11,8 +11,8 @@ export function Assortment() {
         <SectionTitle
           number="02 /"
           eyebrow="Ассортимент"
-          title="Материалы для всего процесса"
-          description="От подготовки поверхности до финишной полировки — поможем собрать совместимый комплект без лишних позиций."
+          title="Всё до и после покраски"
+          description="Не обязательно знать точные названия. Опишите работу — поможем собрать комплект и не купить лишнее."
         />
         <div className="assortment-list">
           {assortment.map((item, index) => {
