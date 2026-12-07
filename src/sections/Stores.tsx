@@ -18,7 +18,6 @@ export function Stores() {
               <div className="store-index">0{index + 1}</div>
               <img src={store.image} alt={store.imageAlt} loading="lazy" />
               <div className="store-details">
-                <p className="store-label">Магазин FLORIAL</p>
                 <h3>{store.name}</h3>
                 <p className="store-address"><MapPin size={20} weight="fill" /> {store.address}</p>
                 <a className="store-phone" href={store.phoneHref}><Phone size={19} /> {store.phone}</a>
