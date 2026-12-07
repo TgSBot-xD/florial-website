@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>FLORIAL — цветовой круг</title>
+  <!-- Reconstructed brush petals from the storefront sign; muted site palette. -->
+  <path fill="#bc9e58" d="M50 53 C44 43 40 20 42 12 Q44 5 50 5 Q56 5 58 12 C60 20 56 43 50 53Z" transform="rotate(0 50 50)"/>
+  <path fill="#c1a665" d="M50 53 C44 43 40 21 42 13 Q44 6 50 6 Q56 6 58 13 C60 21 56 43 50 53Z" transform="rotate(15 50 50)"/>
+  <path fill="#b79d60" d="M50 53 C44 43 40 22 42 14 Q44 7 50 7 Q56 7 58 14 C60 22 56 43 50 53Z" transform="rotate(30 50 50)"/>
+  <path fill="#8b976d" d="M50 53 C44 43 40 22 42 14 Q44 7 50 7 Q56 7 58 14 C60 22 56 43 50 53Z" transform="rotate(45 50 50)"/>
+  <path fill="#82936b" d="M50 53 C44 43 40 20 42 12 Q44 5 50 5 Q56 5 58 12 C60 20 56 43 50 53Z" transform="rotate(60 50 50)"/>
+  <path fill="#718767" d="M50 53 C44 43 40 22 42 14 Q44 7 50 7 Q56 7 58 14 C60 22 56 43 50 53Z" transform="rotate(75 50 50)"/>
+  <path fill="#6e8266" d="M50 53 C44 43 40 23 42 15 Q44 8 50 8 Q56 8 58 15 C60 23 56 43 50 53Z" transform="rotate(90 50 50)"/>
+  <path fill="#69889b" d="M50 53 C44 43 40 21 42 13 Q44 6 50 6 Q56 6 58 13 C60 21 56 43 50 53Z" transform="rotate(105 50 50)"/>
+  <path fill="#617e94" d="M50 53 C44 43 40 20 42 12 Q44 5 50 5 Q56 5 58 12 C60 20 56 43 50 53Z" transform="rotate(120 50 50)"/>
+  <path fill="#577487" d="M50 53 C44 43 40 22 42 14 Q44 7 50 7 Q56 7 58 14 C60 22 56 43 50 53Z" transform="rotate(135 50 50)"/>
+  <path fill="#6b6782" d="M50 53 C44 43 40 21 42 13 Q44 6 50 6 Q56 6 58 13 C60 21 56 43 50 53Z" transform="rotate(150 50 50)"/>
+  <path fill="#716380" d="M50 53 C44 43 40 20 42 12 Q44 5 50 5 Q56 5 58 12 C60 20 56 43 50 53Z" transform="rotate(165 50 50)"/>
+  <path fill="#75647b" d="M50 53 C44 43 40 22 42 14 Q44 7 50 7 Q56 7 58 14 C60 22 56 43 50 53Z" transform="rotate(180 50 50)"/>
+  <path fill="#79627a" d="M50 53 C44 43 40 21 42 13 Q44 6 50 6 Q56 6 58 13 C60 21 56 43 50 53Z" transform="rotate(195 50 50)"/>
+  <path fill="#826477" d="M50 53 C44 43 40 24 42 16 Q44 9 50 9 Q56 9 58 16 C60 24 56 43 50 53Z" transform="rotate(210 50 50)"/>
+  <path fill="#a84e43" d="M50 53 C44 43 40 22 42 14 Q44 7 50 7 Q56 7 58 14 C60 22 56 43 50 53Z" transform="rotate(225 50 50)"/>
+  <path fill="#af5547" d="M50 53 C44 43 40 21 42 13 Q44 6 50 6 Q56 6 58 13 C60 21 56 43 50 53Z" transform="rotate(240 50 50)"/>
+  <path fill="#b65b49" d="M50 53 C44 43 40 22 42 14 Q44 7 50 7 Q56 7 58 14 C60 22 56 43 50 53Z" transform="rotate(255 50 50)"/>
+  <path fill="#b85c47" d="M50 53 C44 43 40 20 42 12 Q44 5 50 5 Q56 5 58 12 C60 20 56 43 50 53Z" transform="rotate(270 50 50)"/>
+  <path fill="#b95f4c" d="M50 53 C44 43 40 21 42 13 Q44 6 50 6 Q56 6 58 13 C60 21 56 43 50 53Z" transform="rotate(285 50 50)"/>
+  <path fill="#b65a48" d="M50 53 C44 43 40 22 42 14 Q44 7 50 7 Q56 7 58 14 C60 22 56 43 50 53Z" transform="rotate(300 50 50)"/>
+  <path fill="#ae5043" d="M50 53 C44 43 40 20 42 12 Q44 5 50 5 Q56 5 58 12 C60 20 56 43 50 53Z" transform="rotate(315 50 50)"/>
+  <path fill="#b25244" d="M50 53 C44 43 40 21 42 13 Q44 6 50 6 Q56 6 58 13 C60 21 56 43 50 53Z" transform="rotate(330 50 50)"/>
+  <path fill="#b89c59" d="M50 53 C44 43 40 22 42 14 Q44 7 50 7 Q56 7 58 14 C60 22 56 43 50 53Z" transform="rotate(345 50 50)"/>
+  <circle cx="50" cy="50" r="6" fill="#b79a5b"/>
+</svg>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { List, Phone, X } from "@phosphor-icons/react";
 import { contact, navigation } from "../site-data";
+import { BrandLogo } from "./BrandLogo";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -20,7 +21,7 @@ export function SiteHeader() {
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <div className="container header-inner">
         <a className="brand" href="#top" aria-label="FLORIAL — на главную" onClick={closeMenu}>
-          <img src="/images/florial-logo.png" alt="FLORIAL" width="300" height="70" />
+          <BrandLogo />
         </a>
 
         <button

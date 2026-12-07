@@ -1,5 +1,6 @@
 import { Phone, WhatsappLogo } from "@phosphor-icons/react";
 import { contact, navigation } from "../site-data";
+import { BrandLogo } from "../components/BrandLogo";
 
 type SiteFooterProps = {
   onRequest: () => void;
@@ -22,7 +23,7 @@ export function SiteFooter({ onRequest }: SiteFooterProps) {
 
       <div className="container footer-bottom">
         <a className="brand footer-brand" href="#top" aria-label="FLORIAL — наверх">
-          <img src="/images/florial-logo.png" alt="FLORIAL" width="300" height="70" />
+          <BrandLogo />
         </a>
         <div className="footer-phones">
           <a href="tel:+79174389793">+7 (917) 438-97-93</a>
