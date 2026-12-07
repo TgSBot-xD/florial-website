@@ -903,11 +903,15 @@ button {
 }
 
 .request-form textarea {
-  resize: vertical;
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(184, 92, 71, 0.5) transparent;
 }
 
 .form-row {
   display: grid;
+  align-items: start;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
