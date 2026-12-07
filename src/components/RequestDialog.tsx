@@ -65,11 +65,14 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
           throttle: 10_000,
         },
       });
-      event.currentTarget.reset();
-      setSubmissionState("success");
-    } catch {
+    } catch (error) {
+      console.error("EmailJS submission failed:", error);
       setSubmissionState("error");
+      return;
     }
+
+    formRef.current?.reset();
+    setSubmissionState("success");
   };
 
   return (
