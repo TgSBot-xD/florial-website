@@ -7,9 +7,9 @@ export const contact = {
 };
 
 export const navigation = [
-  { label: "О нас", href: "#about" },
   { label: "Подбор краски", href: "#paint-match" },
   { label: "Ассортимент", href: "#assortment" },
+  { label: "О нас", href: "#about" },
   { label: "Магазины", href: "#stores" },
 ];
 
