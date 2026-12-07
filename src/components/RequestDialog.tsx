@@ -185,7 +185,8 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
                       if (event.key === "Delete" && /[ -]/.test(input.value[start] ?? "")) {
                         input.setSelectionRange(start + 1, start + 1);
                       }
-                    } readOnly={submissionState === "sending"} {...fieldProps("phone")} />
+                    }}
+                    readOnly={submissionState === "sending"} {...fieldProps("phone")} />
                   {fieldError("phone")}
                 </label>
               </div>
