@@ -1396,3 +1396,23 @@ button {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Request validation */
+.request-form label,
+.request-form .form-row > * {
+  min-width: 0;
+}
+.request-form [aria-invalid="true"] {
+  border-color: #b33a29;
+}
+.request-form input[type="checkbox"][aria-invalid="true"] {
+  outline: 2px solid #b33a29;
+  outline-offset: 2px;
+}
+.request-form .field-error {
+  color: #963726;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
