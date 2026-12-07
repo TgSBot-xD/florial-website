@@ -1414,9 +1414,29 @@ button {
   outline-offset: 2px;
 }
 .request-form .field-error {
+  display: grid;
+  min-width: 0;
+  margin-top: -4px;
   color: #963726;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.4;
   overflow-wrap: anywhere;
+}
+
+/* Reserve the actual error's wrapped height without showing placeholder text. */
+.request-form .field-error > span {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.request-form .field-error-space {
+  visibility: hidden;
+}
+.request-form .consent-group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.request-form .consent-group .field-error {
+  margin-top: 0;
 }

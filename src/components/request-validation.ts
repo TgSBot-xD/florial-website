@@ -44,22 +44,35 @@ export function normalizePhone(value: string): string | null {
   return null;
 }
 
+export function getRequestErrorMessages(currentYear = new Date().getFullYear()): Record<RequestField, string> {
+  return {
+    customerName: "Укажите имя (до 100 символов).",
+    phone: "Введите 10 цифр номера телефона.",
+    car: "Укажите автомобиль (до 120 символов).",
+    year: `Введите год от 1886 до ${currentYear + 1}.`,
+    colorCode: "Код цвета — до 50 символов.",
+    details: "Комментарий — до 1000 символов.",
+    consent: "Подтвердите согласие на обработку данных.",
+  };
+}
+
 export function validateRequest(values: ReturnType<typeof readRequest>, currentYear = new Date().getFullYear()): RequestErrors {
   const errors: RequestErrors = {};
+  const messages = getRequestErrorMessages(currentYear);
   if (!values.customerName || values.customerName.length > 100 || !/\p{L}/u.test(values.customerName)) {
-    errors.customerName = "Укажите имя (до 100 символов).";
+    errors.customerName = messages.customerName;
   }
   if (!/^\+7 \d{3} \d{3}-\d{2}-\d{2}$/.test(values.phone)) {
-    errors.phone = "Введите 10 цифр номера телефона.";
+    errors.phone = messages.phone;
   }
   if (!values.car || values.car.length > 120 || !/[\p{L}\p{N}]/u.test(values.car)) {
-    errors.car = "Укажите автомобиль (до 120 символов).";
+    errors.car = messages.car;
   }
   if (values.year && (!/^\d{4}$/.test(values.year) || Number(values.year) < 1886 || Number(values.year) > currentYear + 1)) {
-    errors.year = `Введите год от 1886 до ${currentYear + 1}.`;
+    errors.year = messages.year;
   }
-  if (values.colorCode.length > 50) errors.colorCode = "Код цвета — до 50 символов.";
-  if (values.details.length > 1000) errors.details = "Комментарий — до 1000 символов.";
-  if (!values.consent) errors.consent = "Подтвердите согласие на обработку данных.";
+  if (values.colorCode.length > 50) errors.colorCode = messages.colorCode;
+  if (values.details.length > 1000) errors.details = messages.details;
+  if (!values.consent) errors.consent = messages.consent;
   return errors;
 }

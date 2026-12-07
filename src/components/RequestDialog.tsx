@@ -1,5 +1,5 @@
 import { FormEvent, type ChangeEvent, useEffect, useRef, useState } from "react";
-import { formatPhoneInput, formatYearInput, normalizePhone, readRequest, requestFields, validateRequest, type RequestErrors, type RequestField } from "./request-validation";
+import { formatPhoneInput, formatYearInput, getRequestErrorMessages, normalizePhone, readRequest, requestFields, validateRequest, type RequestErrors, type RequestField } from "./request-validation";
 import emailjs from "@emailjs/browser";
 import { CheckCircle, PaperPlaneTilt, WarningCircle, X } from "@phosphor-icons/react";
 import { emailjsConfig, isEmailjsConfigured } from "../emailjs-config";
@@ -40,9 +40,13 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
     "aria-invalid": errors[field] ? true : undefined,
     "aria-describedby": errors[field] ? `request-error-${field}` : undefined,
   });
-  const fieldError = (field: RequestField) => errors[field] ? (
-    <span className="field-error" id={`request-error-${field}`} role="alert">{errors[field]}</span>
-  ) : null;
+  const errorMessages = getRequestErrorMessages();
+  const fieldError = (field: RequestField) => (
+    <span className="field-error" id={`request-error-${field}`} aria-live="polite" aria-atomic="true">
+      <span className="field-error-space" aria-hidden="true">{errorMessages[field]}</span>
+      {errors[field] ? <span>{errors[field]}</span> : null}
+    </span>
+  );
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -216,11 +220,13 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
                 {fieldError("details")}
               </label>
 
-              <label className="consent-field">
-                <input name="consent" type="checkbox" required disabled={submissionState === "sending"} {...fieldProps("consent")} />
-                <span>Согласен на обработку контактных данных для ответа на заявку.</span>
-              </label>
-              {fieldError("consent")}
+              <div className="consent-group">
+                <label className="consent-field">
+                  <input name="consent" type="checkbox" required disabled={submissionState === "sending"} {...fieldProps("consent")} />
+                  <span>Согласен на обработку контактных данных для ответа на заявку.</span>
+                </label>
+                {fieldError("consent")}
+              </div>
 
               {submissionState === "error" ? (
                 <p className="form-message form-message-error" role="alert">
