@@ -1,4 +1,5 @@
 import { ArrowUpRight, MapPin, Phone } from "@phosphor-icons/react";
+import { PhotoPreview } from "../components/PhotoPreview";
 import { SectionTitle } from "../components/SectionTitle";
 import { stores } from "../site-data";
 
@@ -16,7 +17,7 @@ export function Stores() {
           {stores.map((store, index) => (
             <article className="store-row" key={store.id}>
               <div className="store-index">0{index + 1}</div>
-              <img src={store.image} alt={store.imageAlt} loading="lazy" />
+              <PhotoPreview src={store.image} alt={store.imageAlt} loading="lazy" />
               <div className="store-details">
                 <h3>{store.name}</h3>
                 <p className="store-address"><MapPin size={20} weight="fill" /> {store.address}</p>

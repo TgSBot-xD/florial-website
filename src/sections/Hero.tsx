@@ -1,4 +1,5 @@
 import { Phone, WhatsappLogo } from "@phosphor-icons/react";
+import { PhotoPreview } from "../components/PhotoPreview";
 import { contact } from "../site-data";
 
 type HeroProps = {
@@ -31,7 +32,7 @@ export function Hero({ onRequest }: HeroProps) {
       </div>
 
       <div className="hero-media">
-        <img
+        <PhotoPreview
           src="/images/hero-workstation.webp"
           alt="Рабочее место колориста FLORIAL"
           width="1440"
