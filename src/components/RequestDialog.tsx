@@ -139,18 +139,18 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
           <div className="dialog-result" role="status">
             <CheckCircle size={46} weight="fill" aria-hidden="true" />
             <p className="dialog-kicker">Заявка отправлена</p>
-            <h2>Спасибо. Скоро свяжемся.</h2>
+            <h2>Спасибо за заявку!</h2>
             <p className="dialog-copy">
-              Специалист уточнит детали и скажет, что лучше привезти для подбора цвета.
+              Позвоним вам, чтобы уточнить детали подбора.
             </p>
             <button className="button button-primary" type="button" onClick={closeDialog}>Закрыть</button>
           </div>
         ) : (
           <>
             <p className="dialog-kicker">Заявка на подбор</p>
-            <h2>Расскажите об автомобиле</h2>
+            <h2>Подбор автоэмали</h2>
             <p className="dialog-copy">
-              Оставьте контакты и коротко опишите задачу. Мы позвоним, уточним детали и подскажем, что привезти.
+              Укажите автомобиль и номер телефона. Позвоним вам и подскажем, что привезти для подбора краски.
             </p>
 
             <form ref={formRef} className="request-form" onSubmit={handleSubmit} noValidate onChange={(event) => {
@@ -159,7 +159,7 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
             }} aria-busy={submissionState === "sending"}>
               <div className="form-row form-row-contact">
                 <label>
-                  Как к вам обращаться
+                  Ваше имя
                   <input name="customerName" type="text" placeholder="Имя" autoComplete="name" required autoFocus maxLength={100} readOnly={submissionState === "sending"} {...fieldProps("customerName")} />
                   {fieldError("customerName")}
                 </label>
@@ -196,7 +196,7 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
               </div>
 
               <label>
-                Автомобиль
+                Марка и модель
                 <input name="car" type="text" placeholder="Например, Toyota Camry" autoComplete="off" required maxLength={120} readOnly={submissionState === "sending"} {...fieldProps("car")} />
                 {fieldError("car")}
               </label>
@@ -216,7 +216,7 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
 
               <label>
                 Что планируете красить?
-                <textarea name="details" rows={3} placeholder="Деталь, объём работ и что уже есть из материалов" maxLength={1000} readOnly={submissionState === "sending"} {...fieldProps("details")} />
+                <textarea name="details" rows={3} placeholder="Например, переднее левое крыло" maxLength={1000} readOnly={submissionState === "sending"} {...fieldProps("details")} />
                 {fieldError("details")}
               </label>
 
@@ -232,7 +232,7 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
                 <p className="form-message form-message-error" role="alert">
                   <WarningCircle size={18} weight="fill" aria-hidden="true" />
                   <span>
-                    Не получилось отправить заявку. Позвоните нам: <a href={contact.primaryPhoneHref}>{contact.primaryPhone}</a>
+                    Не удалось отправить заявку. Позвоните в магазин: <a href={contact.primaryPhoneHref}>{contact.primaryPhone}</a>
                   </span>
                 </p>
               ) : null}

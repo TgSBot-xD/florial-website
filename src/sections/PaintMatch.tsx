@@ -12,30 +12,30 @@ export function PaintMatch({ onRequest }: PaintMatchProps) {
         <SectionTitle
           number="01 /"
           eyebrow="Подбор краски"
-          title="Подбор без лишних догадок"
-          description="Привезите лючок, деталь или назовите код цвета. Колорист проверит оттенок и рассчитает нужный объём."
+          title="Как подбираем краску"
+          description="Если не знаете код цвета, привезите лючок бензобака или другую окрашенную деталь."
         />
 
         <div className="paint-match-grid">
           <img
             className="paint-match-image"
             src="/images/gallery-02.jpg"
-            alt="Оборудование и рабочее место для подбора автомобильной краски"
+            alt="Оборудование для подбора автомобильной краски"
             loading="lazy"
             width="1680"
             height="1260"
           />
           <div className="paint-match-content">
             <p>
-              Сначала уточним, что и как вы планируете красить. Затем подберём эмаль и совместимые материалы для всей работы.
+              Расскажите колористу, какую деталь будете красить. Он поможет рассчитать количество краски и подобрать к ней остальные материалы.
             </p>
             <ul className="check-list">
-              <li><CheckCircle size={21} weight="fill" /> По лючку, детали или заводскому коду</li>
-              <li><CheckCircle size={21} weight="fill" /> От 10 мл; при необходимости — в аэрозольный баллон</li>
-              <li><CheckCircle size={21} weight="fill" /> Лак, грунт и растворитель из совместимой системы</li>
+              <li><CheckCircle size={21} weight="fill" /> Подбор по образцу или заводскому коду</li>
+              <li><CheckCircle size={21} weight="fill" /> От 10 мл, в том числе в аэрозольный баллон</li>
+              <li><CheckCircle size={21} weight="fill" /> Совместимые лак, грунт и растворитель</li>
             </ul>
             <button className="button button-outline" type="button" onClick={onRequest}>
-              Отправить данные
+              Оставить заявку
               <ArrowRight size={19} />
             </button>
           </div>

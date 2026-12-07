@@ -47,8 +47,8 @@ export function normalizePhone(value: string): string | null {
 export function getRequestErrorMessages(currentYear = new Date().getFullYear()): Record<RequestField, string> {
   return {
     customerName: "Укажите имя (до 100 символов).",
-    phone: "Введите 10 цифр номера телефона.",
-    car: "Укажите автомобиль (до 120 символов).",
+    phone: "Введите 10 цифр после +7.",
+    car: "Укажите марку и модель (до 120 символов).",
     year: `Введите год от 1886 до ${currentYear + 1}.`,
     colorCode: "Код цвета — до 50 символов.",
     details: "Комментарий — до 1000 символов.",

@@ -9,10 +9,10 @@ export function Hero({ onRequest }: HeroProps) {
   return (
     <section className="hero container" id="top">
       <div className="hero-copy">
-        <p className="eyebrow">Автоэмали и материалы · Уфа</p>
-        <h1>Подберём цвет.<br />Соберём материалы.</h1>
+        <p className="eyebrow">Магазины автоэмалей · Уфа</p>
+        <h1>Автоэмали<br />и материалы</h1>
         <p className="hero-description">
-          Подбираем автоэмаль по образцу и коду. В магазинах есть всё для подготовки, окраски и полировки.
+          Подбираем краску по образцу или коду цвета. В продаже также грунты, лаки, абразивы и другие материалы для кузовного ремонта.
         </p>
         <div className="hero-actions">
           <a className="button button-primary" href={contact.primaryPhoneHref}>
@@ -21,19 +21,19 @@ export function Hero({ onRequest }: HeroProps) {
           </a>
           <a className="text-action" href={contact.whatsappUrl} target="_blank" rel="noreferrer">
             <WhatsappLogo size={23} />
-            Написать
+            WhatsApp
           </a>
         </div>
         <button className="request-link" type="button" onClick={onRequest}>
-          Отправить данные для подбора
+          Оставить заявку на подбор
         </button>
-        <p className="hero-proof">Работаем в Уфе с 2003 года. Два магазина.</p>
+        <p className="hero-proof">Два магазина в Уфе. Работаем с 2003 года.</p>
       </div>
 
       <div className="hero-media">
         <img
           src="/images/hero-workstation.webp"
-          alt="Рабочее место профессионального подбора автоэмали FLORIAL"
+          alt="Рабочее место колориста FLORIAL"
           width="1440"
           height="900"
           fetchPriority="high"
