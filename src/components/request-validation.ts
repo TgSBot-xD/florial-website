@@ -15,6 +15,22 @@ export function readRequest(formData: FormData) {
   };
 }
 
+export function formatPhoneInput(value: string): string {
+  const raw = value.trim();
+  let digits = raw.replace(/\D/g, "");
+  if (raw.startsWith("+7") || (digits.length === 11 && /^[78]/.test(digits))) digits = digits.slice(1);
+  else if (/^[78]$/.test(digits)) digits = "";
+  digits = digits.slice(0, 10);
+  return "+7" + (digits.length ? " " + digits.slice(0, 3) : "") +
+    (digits.length > 3 ? " " + digits.slice(3, 6) : "") +
+    (digits.length > 6 ? "-" + digits.slice(6, 8) : "") +
+    (digits.length > 8 ? "-" + digits.slice(8, 10) : "");
+}
+
+export function formatYearInput(value: string): string {
+  return value.replace(/\D/g, "").slice(0, 4);
+}
+
 export function normalizePhone(value: string): string | null {
   const phone = value.trim();
   if (!/^\+?[\d\s().-]+$/.test(phone) || !/\d/.test(phone)) return null;
@@ -33,8 +49,8 @@ export function validateRequest(values: ReturnType<typeof readRequest>, currentY
   if (!values.customerName || values.customerName.length > 100 || !/\p{L}/u.test(values.customerName)) {
     errors.customerName = "Укажите имя (до 100 символов).";
   }
-  if (values.phone.length > 40 || !normalizePhone(values.phone)) {
-    errors.phone = "Введите телефон в формате +7 900 000-00-00 или с международным кодом.";
+  if (!/^\+7 \d{3} \d{3}-\d{2}-\d{2}$/.test(values.phone)) {
+    errors.phone = "Введите 10 цифр номера телефона.";
   }
   if (!values.car || values.car.length > 120 || !/[\p{L}\p{N}]/u.test(values.car)) {
     errors.car = "Укажите автомобиль (до 120 символов).";

@@ -1,5 +1,5 @@
-import { FormEvent, useEffect, useRef, useState } from "react";
-import { normalizePhone, readRequest, requestFields, validateRequest, type RequestErrors, type RequestField } from "./request-validation";
+import { FormEvent, type ChangeEvent, useEffect, useRef, useState } from "react";
+import { formatPhoneInput, formatYearInput, normalizePhone, readRequest, requestFields, validateRequest, type RequestErrors, type RequestField } from "./request-validation";
 import emailjs from "@emailjs/browser";
 import { CheckCircle, PaperPlaneTilt, WarningCircle, X } from "@phosphor-icons/react";
 import { emailjsConfig, isEmailjsConfigured } from "../emailjs-config";
@@ -19,6 +19,22 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
   const [errors, setErrors] = useState<RequestErrors>({});
   const [attempted, setAttempted] = useState(false);
   const sendingRef = useRef(false);
+
+  const handlePhoneChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    const raw = input.value;
+    const position = input.selectionStart ?? raw.length;
+    const digitsAfter = raw.slice(position).replace(/\D/g, "").length;
+    const formatted = formatPhoneInput(raw);
+    input.value = formatted;
+    let cursor = formatted.length;
+    let remaining = digitsAfter;
+    while (cursor > 2 && remaining > 0) {
+      cursor--;
+      if (/\d/.test(formatted[cursor])) remaining--;
+    }
+    input.setSelectionRange(cursor, cursor);
+  };
 
   const fieldProps = (field: RequestField) => ({
     "aria-invalid": errors[field] ? true : undefined,
@@ -145,7 +161,31 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
                 </label>
                 <label>
                   Телефон
-                  <input name="phone" type="tel" placeholder="+7 900 000-00-00" autoComplete="tel" required maxLength={40} readOnly={submissionState === "sending"} {...fieldProps("phone")} />
+                  <input name="phone" type="tel" placeholder="+7 900 000-00-00" autoComplete="tel" inputMode="tel" required
+                    onFocus={(event) => {
+                      if (!event.currentTarget.value) {
+                        event.currentTarget.value = "+7";
+                        event.currentTarget.setSelectionRange(2, 2);
+                      }
+                    }}
+                    onBlur={(event) => {
+                      if (event.currentTarget.value === "+7") event.currentTarget.value = "";
+                    }}
+                    onChange={handlePhoneChange}
+                    onKeyDown={(event) => {
+                      const input = event.currentTarget;
+                      const start = input.selectionStart ?? 0;
+                      const end = input.selectionEnd ?? 0;
+                      if (start !== end) return;
+                      if (event.key === "Backspace" && start <= 2) event.preventDefault();
+                      if (event.key === "Delete" && start < 2) event.preventDefault();
+                      if (event.key === "Backspace" && start > 2 && /[ -]/.test(input.value[start - 1])) {
+                        input.setSelectionRange(start - 1, start - 1);
+                      }
+                      if (event.key === "Delete" && /[ -]/.test(input.value[start] ?? "")) {
+                        input.setSelectionRange(start + 1, start + 1);
+                      }
+                    } readOnly={submissionState === "sending"} {...fieldProps("phone")} />
                   {fieldError("phone")}
                 </label>
               </div>
@@ -159,7 +199,7 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
               <div className="form-row">
                 <label>
                   Год выпуска
-                  <input name="year" type="text" inputMode="numeric" maxLength={4} placeholder="2018" readOnly={submissionState === "sending"} {...fieldProps("year")} />
+                  <input name="year" type="text" inputMode="numeric" onChange={(event) => { event.currentTarget.value = formatYearInput(event.currentTarget.value); }} placeholder="2018" readOnly={submissionState === "sending"} {...fieldProps("year")} />
                   {fieldError("year")}
                 </label>
                 <label>
