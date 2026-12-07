@@ -160,7 +160,7 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
               <div className="form-row form-row-contact">
                 <label>
                   Ваше имя
-                  <input name="customerName" type="text" placeholder="Имя" autoComplete="name" required autoFocus maxLength={100} readOnly={submissionState === "sending"} {...fieldProps("customerName")} />
+                  <input name="customerName" type="text" placeholder="Имя" autoComplete="name" required maxLength={100} readOnly={submissionState === "sending"} {...fieldProps("customerName")} />
                   {fieldError("customerName")}
                 </label>
                 <label>
