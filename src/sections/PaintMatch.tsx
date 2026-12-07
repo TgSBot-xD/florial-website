@@ -1,4 +1,5 @@
 import { ArrowRight, CheckCircle } from "@phosphor-icons/react";
+import { PhotoPreview } from "../components/PhotoPreview";
 import { SectionTitle } from "../components/SectionTitle";
 
 type PaintMatchProps = {
@@ -17,7 +18,7 @@ export function PaintMatch({ onRequest }: PaintMatchProps) {
         />
 
         <div className="paint-match-grid">
-          <img
+          <PhotoPreview
             className="paint-match-image"
             src="/images/gallery-02.jpg"
             alt="Оборудование для подбора автомобильной краски"
