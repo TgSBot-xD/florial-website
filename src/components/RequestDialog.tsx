@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
+import { normalizePhone, readRequest, requestFields, validateRequest, type RequestErrors, type RequestField } from "./request-validation";
 import emailjs from "@emailjs/browser";
 import { CheckCircle, PaperPlaneTilt, WarningCircle, X } from "@phosphor-icons/react";
 import { emailjsConfig, isEmailjsConfigured } from "../emailjs-config";
@@ -15,6 +16,17 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const [submissionState, setSubmissionState] = useState<SubmissionState>("idle");
+  const [errors, setErrors] = useState<RequestErrors>({});
+  const [attempted, setAttempted] = useState(false);
+  const sendingRef = useRef(false);
+
+  const fieldProps = (field: RequestField) => ({
+    "aria-invalid": errors[field] ? true : undefined,
+    "aria-describedby": errors[field] ? `request-error-${field}` : undefined,
+  });
+  const fieldError = (field: RequestField) => errors[field] ? (
+    <span className="field-error" id={`request-error-${field}`} role="alert">{errors[field]}</span>
+  ) : null;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -22,6 +34,8 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
 
     if (open && !dialog.open) {
       setSubmissionState("idle");
+      setErrors({});
+      setAttempted(false);
       dialog.showModal();
     }
 
@@ -29,23 +43,37 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
   }, [open]);
 
   const closeDialog = () => {
+    if (sendingRef.current) return;
     formRef.current?.reset();
+    setErrors({});
+    setAttempted(false);
     setSubmissionState("idle");
     onClose();
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (submissionState === "sending") return;
+    if (sendingRef.current) return;
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const values = readRequest(new FormData(form));
+    const nextErrors = validateRequest(values);
+    setAttempted(true);
+    setErrors(nextErrors);
+    const firstInvalid = requestFields.find((field) => nextErrors[field]);
+    if (firstInvalid) {
+      setSubmissionState("idle");
+      (form.elements.namedItem(firstInvalid) as HTMLElement | null)?.focus();
+      return;
+    }
+
     const templateParams = {
-      customer_name: String(formData.get("customerName") ?? "").trim(),
-      phone: String(formData.get("phone") ?? "").trim(),
-      car: String(formData.get("car") ?? "").trim(),
-      year: String(formData.get("year") ?? "").trim() || "Не указан",
-      color_code: String(formData.get("colorCode") ?? "").trim() || "Не указан",
-      details: String(formData.get("details") ?? "").trim() || "Без комментария",
+      customer_name: values.customerName,
+      phone: normalizePhone(values.phone) ?? values.phone,
+      car: values.car,
+      year: values.year || "Не указан",
+      color_code: values.colorCode || "Не указан",
+      details: values.details || "Без комментария",
       page_url: window.location.href,
       submitted_at: new Date().toLocaleString("ru-RU"),
     };
@@ -55,6 +83,7 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
       return;
     }
 
+    sendingRef.current = true;
     setSubmissionState("sending");
 
     try {
@@ -69,15 +98,19 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
       console.error("EmailJS submission failed:", error);
       setSubmissionState("error");
       return;
+    } finally {
+      sendingRef.current = false;
     }
 
     formRef.current?.reset();
+    setErrors({});
+    setAttempted(false);
     setSubmissionState("success");
   };
 
   return (
-    <dialog ref={dialogRef} className="request-dialog" onClose={closeDialog} onCancel={closeDialog}>
-      <button className="dialog-close" type="button" onClick={closeDialog} aria-label="Закрыть форму">
+    <dialog ref={dialogRef} className="request-dialog" onClose={closeDialog} onCancel={(event) => { event.preventDefault(); closeDialog(); }}>
+      <button className="dialog-close" type="button" onClick={closeDialog} disabled={submissionState === "sending"} aria-label="Закрыть форму">
         <X size={21} />
       </button>
 
@@ -100,43 +133,53 @@ export function RequestDialog({ open, onClose }: RequestDialogProps) {
               Оставьте контакты и коротко опишите задачу. Мы позвоним, уточним детали и подскажем, что привезти.
             </p>
 
-            <form ref={formRef} className="request-form" onSubmit={handleSubmit} aria-busy={submissionState === "sending"}>
+            <form ref={formRef} className="request-form" onSubmit={handleSubmit} noValidate onChange={(event) => {
+              if (attempted) setErrors(validateRequest(readRequest(new FormData(event.currentTarget))));
+              if (submissionState === "error") setSubmissionState("idle");
+            }} aria-busy={submissionState === "sending"}>
               <div className="form-row form-row-contact">
                 <label>
                   Как к вам обращаться
-                  <input name="customerName" type="text" placeholder="Имя" autoComplete="name" required autoFocus />
+                  <input name="customerName" type="text" placeholder="Имя" autoComplete="name" required autoFocus maxLength={100} readOnly={submissionState === "sending"} {...fieldProps("customerName")} />
+                  {fieldError("customerName")}
                 </label>
                 <label>
                   Телефон
-                  <input name="phone" type="tel" placeholder="+7 900 000-00-00" autoComplete="tel" required />
+                  <input name="phone" type="tel" placeholder="+7 900 000-00-00" autoComplete="tel" required maxLength={40} readOnly={submissionState === "sending"} {...fieldProps("phone")} />
+                  {fieldError("phone")}
                 </label>
               </div>
 
               <label>
                 Автомобиль
-                <input name="car" type="text" placeholder="Например, Toyota Camry" autoComplete="off" required />
+                <input name="car" type="text" placeholder="Например, Toyota Camry" autoComplete="off" required maxLength={120} readOnly={submissionState === "sending"} {...fieldProps("car")} />
+                {fieldError("car")}
               </label>
 
               <div className="form-row">
                 <label>
                   Год выпуска
-                  <input name="year" type="text" inputMode="numeric" maxLength={4} placeholder="2018" />
+                  <input name="year" type="text" inputMode="numeric" maxLength={4} placeholder="2018" readOnly={submissionState === "sending"} {...fieldProps("year")} />
+                  {fieldError("year")}
                 </label>
                 <label>
                   Код цвета
-                  <input name="colorCode" type="text" placeholder="Если известен" autoCapitalize="characters" />
+                  <input name="colorCode" type="text" placeholder="Если известен" autoCapitalize="characters" maxLength={50} readOnly={submissionState === "sending"} {...fieldProps("colorCode")} />
+                  {fieldError("colorCode")}
                 </label>
               </div>
 
               <label>
                 Что планируете красить?
-                <textarea name="details" rows={3} placeholder="Деталь, объём работ и что уже есть из материалов" />
+                <textarea name="details" rows={3} placeholder="Деталь, объём работ и что уже есть из материалов" maxLength={1000} readOnly={submissionState === "sending"} {...fieldProps("details")} />
+                {fieldError("details")}
               </label>
 
               <label className="consent-field">
-                <input name="consent" type="checkbox" required />
+                <input name="consent" type="checkbox" required disabled={submissionState === "sending"} {...fieldProps("consent")} />
                 <span>Согласен на обработку контактных данных для ответа на заявку.</span>
               </label>
+              {fieldError("consent")}
 
               {submissionState === "error" ? (
                 <p className="form-message form-message-error" role="alert">
