@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { List, Phone, X } from "@phosphor-icons/react";
 import { contact, navigation } from "../site-data";
 import { BrandLogo } from "./BrandLogo";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -43,10 +44,13 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <a className="header-phone" href={contact.primaryPhoneHref}>
-          <Phone size={20} weight="fill" aria-hidden="true" />
-          <span>{contact.primaryPhone}</span>
-        </a>
+        <div className="header-actions">
+          <ThemeToggle />
+          <a className="header-phone" href={contact.primaryPhoneHref} aria-label={`Позвонить: ${contact.primaryPhone}`}>
+            <Phone size={20} weight="fill" aria-hidden="true" />
+            <span>{contact.primaryPhone}</span>
+          </a>
+        </div>
       </div>
     </header>
   );
